@@ -7,10 +7,10 @@ import org.agrona.DirectBuffer;
 @SuppressWarnings("all")
 public final class OrderResponseDecoder
 {
-    public static final int BLOCK_LENGTH = 163;
+    public static final int BLOCK_LENGTH = 171;
     public static final int TEMPLATE_ID = 304;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -1783,6 +1783,62 @@ public final class OrderResponseDecoder
     }
 
 
+    public static int quoteNotionalLimitId()
+    {
+        return 35;
+    }
+
+    public static int quoteNotionalLimitSinceVersion()
+    {
+        return 6;
+    }
+
+    public static int quoteNotionalLimitEncodingOffset()
+    {
+        return 163;
+    }
+
+    public static int quoteNotionalLimitEncodingLength()
+    {
+        return 8;
+    }
+
+    public static String quoteNotionalLimitMetaAttribute(final MetaAttribute metaAttribute)
+    {
+        if (MetaAttribute.PRESENCE == metaAttribute)
+        {
+            return "optional";
+        }
+
+        return "";
+    }
+
+    public static long quoteNotionalLimitNullValue()
+    {
+        return -9223372036854775808L;
+    }
+
+    public static long quoteNotionalLimitMinValue()
+    {
+        return -9223372036854775807L;
+    }
+
+    public static long quoteNotionalLimitMaxValue()
+    {
+        return 9223372036854775807L;
+    }
+
+    public long quoteNotionalLimit()
+    {
+        if (parentMessage.actingVersion < 6)
+        {
+            return -9223372036854775808L;
+        }
+
+        return buffer.getLong(offset + 163, BYTE_ORDER);
+    }
+
+
     public static int symbolId()
     {
         return 200;
@@ -2121,6 +2177,9 @@ public final class OrderResponseDecoder
         builder.append('|');
         builder.append("expiryReason=");
         builder.append(this.expiryReason());
+        builder.append('|');
+        builder.append("quoteNotionalLimit=");
+        builder.append(this.quoteNotionalLimit());
         builder.append('|');
         builder.append("symbol=");
         builder.append('\'').append(symbol()).append('\'');

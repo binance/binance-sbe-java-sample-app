@@ -7,10 +7,10 @@ import org.agrona.DirectBuffer;
 @SuppressWarnings("all")
 public final class NewOrderFullResponseDecoder
 {
-    public static final int BLOCK_LENGTH = 154;
+    public static final int BLOCK_LENGTH = 162;
     public static final int TEMPLATE_ID = 302;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -1691,6 +1691,62 @@ public final class NewOrderFullResponseDecoder
     }
 
 
+    public static int quoteNotionalLimitId()
+    {
+        return 33;
+    }
+
+    public static int quoteNotionalLimitSinceVersion()
+    {
+        return 6;
+    }
+
+    public static int quoteNotionalLimitEncodingOffset()
+    {
+        return 154;
+    }
+
+    public static int quoteNotionalLimitEncodingLength()
+    {
+        return 8;
+    }
+
+    public static String quoteNotionalLimitMetaAttribute(final MetaAttribute metaAttribute)
+    {
+        if (MetaAttribute.PRESENCE == metaAttribute)
+        {
+            return "optional";
+        }
+
+        return "";
+    }
+
+    public static long quoteNotionalLimitNullValue()
+    {
+        return -9223372036854775808L;
+    }
+
+    public static long quoteNotionalLimitMinValue()
+    {
+        return -9223372036854775807L;
+    }
+
+    public static long quoteNotionalLimitMaxValue()
+    {
+        return 9223372036854775807L;
+    }
+
+    public long quoteNotionalLimit()
+    {
+        if (parentMessage.actingVersion < 6)
+        {
+            return -9223372036854775808L;
+        }
+
+        return buffer.getLong(offset + 154, BYTE_ORDER);
+    }
+
+
     private final FillsDecoder fills = new FillsDecoder(this);
 
     public static long fillsDecoderId()
@@ -2371,7 +2427,7 @@ public final class NewOrderFullResponseDecoder
 
         public static int sbeBlockLength()
         {
-            return 40;
+            return 41;
         }
 
         public int actingBlockLength()
@@ -2659,6 +2715,57 @@ public final class NewOrderFullResponseDecoder
         }
 
 
+        public static int effectiveSelfTradePreventionModeId()
+        {
+            return 6;
+        }
+
+        public static int effectiveSelfTradePreventionModeSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int effectiveSelfTradePreventionModeEncodingOffset()
+        {
+            return 40;
+        }
+
+        public static int effectiveSelfTradePreventionModeEncodingLength()
+        {
+            return 1;
+        }
+
+        public static String effectiveSelfTradePreventionModeMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public short effectiveSelfTradePreventionModeRaw()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return (short)255;
+            }
+
+            return ((short)(buffer.getByte(offset + 40) & 0xFF));
+        }
+
+        public SelfTradePreventionMode effectiveSelfTradePreventionMode()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return SelfTradePreventionMode.NULL_VAL;
+            }
+
+            return SelfTradePreventionMode.get(((short)(buffer.getByte(offset + 40) & 0xFF)));
+        }
+
+
         public static int makerSymbolId()
         {
             return 200;
@@ -2779,6 +2886,9 @@ public final class NewOrderFullResponseDecoder
             builder.append('|');
             builder.append("makerPreventedQuantity=");
             builder.append(this.makerPreventedQuantity());
+            builder.append('|');
+            builder.append("effectiveSelfTradePreventionMode=");
+            builder.append(this.effectiveSelfTradePreventionMode());
             builder.append('|');
             builder.append("makerSymbol=");
             builder.append('\'').append(makerSymbol()).append('\'');
@@ -3127,6 +3237,9 @@ public final class NewOrderFullResponseDecoder
         builder.append('|');
         builder.append("expiryReason=");
         builder.append(this.expiryReason());
+        builder.append('|');
+        builder.append("quoteNotionalLimit=");
+        builder.append(this.quoteNotionalLimit());
         builder.append('|');
         builder.append("fills=[");
         final int fillsOriginalOffset = fills.offset;

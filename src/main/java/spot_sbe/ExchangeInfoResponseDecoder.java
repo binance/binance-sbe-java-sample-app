@@ -10,7 +10,7 @@ public final class ExchangeInfoResponseDecoder
     public static final int BLOCK_LENGTH = 0;
     public static final int TEMPLATE_ID = 103;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -749,7 +749,7 @@ public final class ExchangeInfoResponseDecoder
 
         public static int sbeBlockLength()
         {
-            return 19;
+            return 22;
         }
 
         public int actingBlockLength()
@@ -1561,6 +1561,159 @@ public final class ExchangeInfoResponseDecoder
             }
 
             return BoolEnum.get(((short)(buffer.getByte(offset + 18) & 0xFF)));
+        }
+
+
+        public static int opoAllowedId()
+        {
+            return 19;
+        }
+
+        public static int opoAllowedSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int opoAllowedEncodingOffset()
+        {
+            return 19;
+        }
+
+        public static int opoAllowedEncodingLength()
+        {
+            return 1;
+        }
+
+        public static String opoAllowedMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public short opoAllowedRaw()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return (short)255;
+            }
+
+            return ((short)(buffer.getByte(offset + 19) & 0xFF));
+        }
+
+        public BoolEnum opoAllowed()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return BoolEnum.NULL_VAL;
+            }
+
+            return BoolEnum.get(((short)(buffer.getByte(offset + 19) & 0xFF)));
+        }
+
+
+        public static int marketQuoteNotionalLimitAllowedId()
+        {
+            return 20;
+        }
+
+        public static int marketQuoteNotionalLimitAllowedSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int marketQuoteNotionalLimitAllowedEncodingOffset()
+        {
+            return 20;
+        }
+
+        public static int marketQuoteNotionalLimitAllowedEncodingLength()
+        {
+            return 1;
+        }
+
+        public static String marketQuoteNotionalLimitAllowedMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public short marketQuoteNotionalLimitAllowedRaw()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return (short)255;
+            }
+
+            return ((short)(buffer.getByte(offset + 20) & 0xFF));
+        }
+
+        public BoolEnum marketQuoteNotionalLimitAllowed()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return BoolEnum.NULL_VAL;
+            }
+
+            return BoolEnum.get(((short)(buffer.getByte(offset + 20) & 0xFF)));
+        }
+
+
+        public static int limitQuoteNotionalLimitAllowedId()
+        {
+            return 21;
+        }
+
+        public static int limitQuoteNotionalLimitAllowedSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int limitQuoteNotionalLimitAllowedEncodingOffset()
+        {
+            return 21;
+        }
+
+        public static int limitQuoteNotionalLimitAllowedEncodingLength()
+        {
+            return 1;
+        }
+
+        public static String limitQuoteNotionalLimitAllowedMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public short limitQuoteNotionalLimitAllowedRaw()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return (short)255;
+            }
+
+            return ((short)(buffer.getByte(offset + 21) & 0xFF));
+        }
+
+        public BoolEnum limitQuoteNotionalLimitAllowed()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return BoolEnum.NULL_VAL;
+            }
+
+            return BoolEnum.get(((short)(buffer.getByte(offset + 21) & 0xFF)));
         }
 
 
@@ -2531,6 +2684,15 @@ public final class ExchangeInfoResponseDecoder
             builder.append('|');
             builder.append("pegInstructionsAllowed=");
             builder.append(this.pegInstructionsAllowed());
+            builder.append('|');
+            builder.append("opoAllowed=");
+            builder.append(this.opoAllowed());
+            builder.append('|');
+            builder.append("marketQuoteNotionalLimitAllowed=");
+            builder.append(this.marketQuoteNotionalLimitAllowed());
+            builder.append('|');
+            builder.append("limitQuoteNotionalLimitAllowed=");
+            builder.append(this.limitQuoteNotionalLimitAllowed());
             builder.append('|');
             builder.append("filters=[");
             final int filtersOriginalOffset = filters.offset;

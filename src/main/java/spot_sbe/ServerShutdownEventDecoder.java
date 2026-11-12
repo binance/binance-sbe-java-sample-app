@@ -6,10 +6,10 @@ import org.agrona.DirectBuffer;
 @SuppressWarnings("all")
 public final class ServerShutdownEventDecoder
 {
-    public static final int BLOCK_LENGTH = 8;
+    public static final int BLOCK_LENGTH = 16;
     public static final int TEMPLATE_ID = 610;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -179,6 +179,62 @@ public final class ServerShutdownEventDecoder
     }
 
 
+    public static int shutdownTimeId()
+    {
+        return 2;
+    }
+
+    public static int shutdownTimeSinceVersion()
+    {
+        return 6;
+    }
+
+    public static int shutdownTimeEncodingOffset()
+    {
+        return 8;
+    }
+
+    public static int shutdownTimeEncodingLength()
+    {
+        return 8;
+    }
+
+    public static String shutdownTimeMetaAttribute(final MetaAttribute metaAttribute)
+    {
+        if (MetaAttribute.PRESENCE == metaAttribute)
+        {
+            return "required";
+        }
+
+        return "";
+    }
+
+    public static long shutdownTimeNullValue()
+    {
+        return -9223372036854775808L;
+    }
+
+    public static long shutdownTimeMinValue()
+    {
+        return -9223372036854775807L;
+    }
+
+    public static long shutdownTimeMaxValue()
+    {
+        return 9223372036854775807L;
+    }
+
+    public long shutdownTime()
+    {
+        if (parentMessage.actingVersion < 6)
+        {
+            return -9223372036854775808L;
+        }
+
+        return buffer.getLong(offset + 8, BYTE_ORDER);
+    }
+
+
     public String toString()
     {
         if (null == buffer)
@@ -222,6 +278,9 @@ public final class ServerShutdownEventDecoder
         builder.append("):");
         builder.append("eventTime=");
         builder.append(this.eventTime());
+        builder.append('|');
+        builder.append("shutdownTime=");
+        builder.append(this.shutdownTime());
 
         limit(originalLimit);
 

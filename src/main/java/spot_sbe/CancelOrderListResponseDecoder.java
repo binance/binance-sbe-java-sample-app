@@ -10,7 +10,7 @@ public final class CancelOrderListResponseDecoder
     public static final int BLOCK_LENGTH = 21;
     public static final int TEMPLATE_ID = 312;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -924,7 +924,7 @@ public final class CancelOrderListResponseDecoder
 
         public static int sbeBlockLength()
         {
-            return 135;
+            return 143;
         }
 
         public int actingBlockLength()
@@ -2264,6 +2264,62 @@ public final class CancelOrderListResponseDecoder
         }
 
 
+        public static int quoteNotionalLimitId()
+        {
+            return 28;
+        }
+
+        public static int quoteNotionalLimitSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int quoteNotionalLimitEncodingOffset()
+        {
+            return 135;
+        }
+
+        public static int quoteNotionalLimitEncodingLength()
+        {
+            return 8;
+        }
+
+        public static String quoteNotionalLimitMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public static long quoteNotionalLimitNullValue()
+        {
+            return -9223372036854775808L;
+        }
+
+        public static long quoteNotionalLimitMinValue()
+        {
+            return -9223372036854775807L;
+        }
+
+        public static long quoteNotionalLimitMaxValue()
+        {
+            return 9223372036854775807L;
+        }
+
+        public long quoteNotionalLimit()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return -9223372036854775808L;
+            }
+
+            return buffer.getLong(offset + 135, BYTE_ORDER);
+        }
+
+
         public static int symbolId()
         {
             return 200;
@@ -2646,6 +2702,9 @@ public final class CancelOrderListResponseDecoder
             builder.append('|');
             builder.append("peggedPrice=");
             builder.append(this.peggedPrice());
+            builder.append('|');
+            builder.append("quoteNotionalLimit=");
+            builder.append(this.quoteNotionalLimit());
             builder.append('|');
             builder.append("symbol=");
             builder.append('\'').append(symbol()).append('\'');

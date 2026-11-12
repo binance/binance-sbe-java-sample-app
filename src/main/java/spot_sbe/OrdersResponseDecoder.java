@@ -10,7 +10,7 @@ public final class OrdersResponseDecoder
     public static final int BLOCK_LENGTH = 0;
     public static final int TEMPLATE_ID = 308;
     public static final int SCHEMA_ID = 3;
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
     public static final String SEMANTIC_VERSION = "5.2";
     public static final java.nio.ByteOrder BYTE_ORDER = java.nio.ByteOrder.LITTLE_ENDIAN;
 
@@ -208,7 +208,7 @@ public final class OrdersResponseDecoder
 
         public static int sbeBlockLength()
         {
-            return 163;
+            return 171;
         }
 
         public int actingBlockLength()
@@ -1895,6 +1895,62 @@ public final class OrdersResponseDecoder
         }
 
 
+        public static int quoteNotionalLimitId()
+        {
+            return 35;
+        }
+
+        public static int quoteNotionalLimitSinceVersion()
+        {
+            return 6;
+        }
+
+        public static int quoteNotionalLimitEncodingOffset()
+        {
+            return 163;
+        }
+
+        public static int quoteNotionalLimitEncodingLength()
+        {
+            return 8;
+        }
+
+        public static String quoteNotionalLimitMetaAttribute(final MetaAttribute metaAttribute)
+        {
+            if (MetaAttribute.PRESENCE == metaAttribute)
+            {
+                return "optional";
+            }
+
+            return "";
+        }
+
+        public static long quoteNotionalLimitNullValue()
+        {
+            return -9223372036854775808L;
+        }
+
+        public static long quoteNotionalLimitMinValue()
+        {
+            return -9223372036854775807L;
+        }
+
+        public static long quoteNotionalLimitMaxValue()
+        {
+            return 9223372036854775807L;
+        }
+
+        public long quoteNotionalLimit()
+        {
+            if (parentMessage.actingVersion < 6)
+            {
+                return -9223372036854775808L;
+            }
+
+            return buffer.getLong(offset + 163, BYTE_ORDER);
+        }
+
+
         public static int symbolId()
         {
             return 200;
@@ -2200,6 +2256,9 @@ public final class OrdersResponseDecoder
             builder.append('|');
             builder.append("expiryReason=");
             builder.append(this.expiryReason());
+            builder.append('|');
+            builder.append("quoteNotionalLimit=");
+            builder.append(this.quoteNotionalLimit());
             builder.append('|');
             builder.append("symbol=");
             builder.append('\'').append(symbol()).append('\'');

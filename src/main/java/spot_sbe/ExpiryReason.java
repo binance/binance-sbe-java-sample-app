@@ -20,6 +20,10 @@ public enum ExpiryReason
 
     ExecutionRulePriceRangeExceeded((short)8),
 
+    Exhausted((short)9),
+
+    InsufficientQuoteNotionalLimit((short)10),
+
     NonRepresentable((short)254),
 
     /**
@@ -62,6 +66,8 @@ public enum ExpiryReason
             case 6: return UnfilledFokOrderExpired;
             case 7: return InsufficientLiquidity;
             case 8: return ExecutionRulePriceRangeExceeded;
+            case 9: return Exhausted;
+            case 10: return InsufficientQuoteNotionalLimit;
             case 254: return NonRepresentable;
             case 255: return NULL_VAL;
         }
