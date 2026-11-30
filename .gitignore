@@ -2,3 +2,4 @@
 target
 simple-binary-encoding
 src/main/resources/spot_latest.xml
+src/main/resources/stream_1_0.xml

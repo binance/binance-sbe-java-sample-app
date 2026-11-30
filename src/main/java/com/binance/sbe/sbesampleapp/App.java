@@ -8,6 +8,7 @@ import java.lang.reflect.Array;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Optional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -252,7 +253,12 @@ public class App {
         }
     }
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws Exception {
+        if (Arrays.asList(args).contains("--stream")) {
+            Stream.process();
+            return;
+        }
+
         if (args.length != 1) {
             System.err.println(
                     "Expected '-' for stdin or exchangeInfo URL, e.g."
